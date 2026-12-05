@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.3.1
+
+- The update check follows a repository that was renamed or moved to another owner (up to 3 redirects on the same host), so installed copies keep finding new releases.
+
 ## 0.3.0
 
 - Use `session_profile` to prepare a VPNHop profile for a Keyhop plan. Approved HTTP requests use the same authenticated session as the other plan steps.
