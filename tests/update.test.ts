@@ -28,6 +28,23 @@ test('latest release comes from the redirect; no release is null', async () => {
   await assert.rejects(fetchLatestRelease({}, (async () => new Response(null, { status: 404 })) as unknown as typeof fetch));
 });
 
+test('a renamed repository is followed to its release, within limits', async () => {
+  const calls: string[] = [];
+  const answers = (locations: string[]) => (async (url: string) => {
+    calls.push(url);
+    return new Response(null, { status: 302, headers: { location: locations[Math.min(calls.length - 1, locations.length - 1)]! } });
+  }) as unknown as typeof fetch;
+  const moved = 'https://github.com/neworg/vpnhop/releases/latest';
+  const latest = await fetchLatestRelease({}, answers([moved, 'https://github.com/neworg/vpnhop/releases/tag/v0.4.0']));
+  assert.equal(latest?.version, '0.4.0');
+  assert.deepEqual(calls, ['https://github.com/kylepantall/vpnhop/releases/latest', moved]);
+  calls.length = 0;
+  await assert.rejects(fetchLatestRelease({}, answers([moved])));
+  calls.length = 0;
+  assert.equal(await fetchLatestRelease({}, answers(['https://example.com/a/b/releases/latest'])), null);
+  assert.equal(calls.length, 1);
+});
+
 test('installLocation only recognises installer layouts', () => {
   const root = mkdtempSync(join(tmpdir(), 'vpnhop-loc-'));
   mkdirSync(join(root, 'app', 'src'), { recursive: true });
