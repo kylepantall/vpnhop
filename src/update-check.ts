@@ -39,19 +39,33 @@ export interface UpdateStatus {
   updateAvailable: boolean;
 }
 
+/** Hops allowed when the repository was renamed or moved to another owner. */
+const MAX_RELEASE_HOPS = 3;
+
 /** Latest stable release via the web redirect (the unauthenticated API is rate limited per IP). */
 export async function fetchLatestRelease(env = process.env, fetcher: typeof fetch = fetch): Promise<LatestRelease | null> {
   const source = `https://github.com/${updateRepository(env)}`;
-  const response = await fetcher(`${source}/releases/latest`, {
-    method: 'HEAD',
-    redirect: 'manual',
-    headers: { 'User-Agent': 'vpnhop-update-check' },
-    signal: AbortSignal.timeout(5000),
-  });
-  if (response.status === 404) throw new Error(`No GitHub repository at ${source} (or it is private)`);
-  if (response.status < 300 || response.status >= 400) throw new Error(`GitHub release check failed (HTTP ${response.status})`);
+  const origin = new URL(source).origin;
+  let url = `${source}/releases/latest`;
+  let location = '';
+  // A renamed or transferred repository first redirects to its new /releases/latest: follow those hops.
+  for (let hop = 0; ; hop++) {
+    if (hop > MAX_RELEASE_HOPS) throw new Error('GitHub release check failed (too many redirects)');
+    const response = await fetcher(url, {
+      method: 'HEAD',
+      redirect: 'manual',
+      headers: { 'User-Agent': 'vpnhop-update-check' },
+      signal: AbortSignal.timeout(5000),
+    });
+    if (response.status === 404) throw new Error(`No GitHub repository at ${source} (or it is private)`);
+    if (response.status < 300 || response.status >= 400) throw new Error(`GitHub release check failed (HTTP ${response.status})`);
+    location = response.headers.get('location') ?? '';
+    const next = URL.canParse(location, url) ? new URL(location, url) : null;
+    if (!next || next.origin !== origin || !next.pathname.endsWith('/releases/latest')) break;
+    url = next.href;
+  }
   // With no release published, GitHub redirects to the release list instead.
-  const match = /\/releases\/tag\/([^/?#]+)$/.exec(response.headers.get('location') ?? '');
+  const match = /\/releases\/tag\/([^/?#]+)$/.exec(location);
   if (!match) return null;
   const tag = decodeURIComponent(match[1]!);
   const version = tag.replace(/^v/, '');
