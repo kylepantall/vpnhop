@@ -55,7 +55,7 @@ export const runKeyhop: KeyhopRunner = (args, input) =>
       clearTimeout(timer);
       reject(
         (error as NodeJS.ErrnoException).code === 'ENOENT'
-          ? new KeyhopError(`keyhop is not installed (${bin}). Install it: https://github.com/kylepantall/keyhop`, 127)
+          ? new KeyhopError(`keyhop is not installed (${bin}). Install it: https://github.com/orimovo/keyhop`, 127)
           : error
       );
     });
