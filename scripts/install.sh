@@ -3,7 +3,8 @@ set -euo pipefail
 
 # Installs vpnhop from GitHub (it is not published to npm) and runs it on Node.js 24+.
 # VPNHOP_SOURCE_DIR installs from a local checkout instead of downloading.
-VPNHOP_REPO="${VPNHOP_REPO:-orimovo/vpnhop}"
+github_owner="orimovo"
+VPNHOP_REPO="${VPNHOP_REPO:-$github_owner/vpnhop}"
 
 step() { printf '\n==> %s\n' "$*"; }
 info() { printf '    %s\n' "$*"; }
@@ -158,7 +159,7 @@ main() {
     fi
   else
     info 'keyhop 0.7+ not found: profiles still work from files and env vars, but saving them'
-    info 'encrypted needs keyhop: https://github.com/orimovo/keyhop'
+    info "encrypted needs keyhop: https://github.com/$github_owner/keyhop"
   fi
 
   step 'Config'
