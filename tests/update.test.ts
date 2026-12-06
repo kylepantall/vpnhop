@@ -14,16 +14,16 @@ test('version comparison', () => {
 });
 
 test('repo override is validated', () => {
-  assert.equal(updateRepository({}), 'kylepantall/vpnhop');
+  assert.equal(updateRepository({}), 'orimovo/vpnhop');
   assert.throws(() => updateRepository({ VPNHOP_REPO: '../evil' }));
 });
 
 test('latest release comes from the redirect; no release is null', async () => {
   const redirect = (location: string) => (async () => new Response(null, { status: 302, headers: { location } })) as unknown as typeof fetch;
-  assert.deepEqual(await fetchLatestRelease({}, redirect('https://github.com/kylepantall/vpnhop/releases/tag/v0.3.1')), {
-    version: '0.3.1', tag: 'v0.3.1', url: 'https://github.com/kylepantall/vpnhop/releases/tag/v0.3.1',
+  assert.deepEqual(await fetchLatestRelease({}, redirect('https://github.com/orimovo/vpnhop/releases/tag/v0.3.1')), {
+    version: '0.3.1', tag: 'v0.3.1', url: 'https://github.com/orimovo/vpnhop/releases/tag/v0.3.1',
   });
-  assert.equal(await fetchLatestRelease({}, redirect('https://github.com/kylepantall/vpnhop/releases')), null);
+  assert.equal(await fetchLatestRelease({}, redirect('https://github.com/orimovo/vpnhop/releases')), null);
   await assert.rejects(fetchLatestRelease({}, redirect('https://github.com/x/y/releases/tag/v1;rm')));
   await assert.rejects(fetchLatestRelease({}, (async () => new Response(null, { status: 404 })) as unknown as typeof fetch));
 });
@@ -37,7 +37,7 @@ test('a renamed repository is followed to its release, within limits', async () 
   const moved = 'https://github.com/neworg/vpnhop/releases/latest';
   const latest = await fetchLatestRelease({}, answers([moved, 'https://github.com/neworg/vpnhop/releases/tag/v0.4.0']));
   assert.equal(latest?.version, '0.4.0');
-  assert.deepEqual(calls, ['https://github.com/kylepantall/vpnhop/releases/latest', moved]);
+  assert.deepEqual(calls, ['https://github.com/orimovo/vpnhop/releases/latest', moved]);
   calls.length = 0;
   await assert.rejects(fetchLatestRelease({}, answers([moved])));
   calls.length = 0;

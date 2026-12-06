@@ -20,7 +20,7 @@ export function isNewerVersion(current: string, latest: string): boolean {
 
 /** The GitHub repository releases come from; VPNHOP_REPO matches the installer. */
 export function updateRepository(env = process.env): string {
-  const repo = env.VPNHOP_REPO || 'kylepantall/vpnhop';
+  const repo = env.VPNHOP_REPO || 'orimovo/vpnhop';
   if (!/^[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+$/.test(repo) || repo.split('/').some((part) => /^\.+$/.test(part)))
     throw new Error('Invalid VPNHOP_REPO');
   return repo;

@@ -10,7 +10,7 @@ Each profile's VPN client runs in its own throwaway Docker container; requests r
 | Cisco AnyConnect / ocserv, GlobalProtect, Pulse/Ivanti, Juniper NC, Fortinet, F5, Array | `openconnect` | username/password, TOTP, cert pin |
 | IPsec IKEv2 | strongSwan (`swanctl`) | EAP-MSCHAPv2, PSK |
 
-Part of a suite with [keyhop](https://github.com/kylepantall/keyhop) (the encrypted vault) and [hopsql](https://github.com/kylepantall/hopsql) (databases). See [docs/suite.md](docs/suite.md).
+Part of a suite with [keyhop](https://github.com/orimovo/keyhop) (the encrypted vault) and [hopsql](https://github.com/orimovo/hopsql) (databases). See [docs/suite.md](docs/suite.md).
 
 ## Save a profile once
 
@@ -65,7 +65,7 @@ Update Keyhop and VPNHop together. The VPNHop installer re-pins the client, or r
 Needs Docker Desktop (running) and Node.js 24+. One command installs and registers it with Claude Code:
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/kylepantall/vpnhop/main/scripts/install.sh | bash -s -- --claude
+curl -fsSL https://raw.githubusercontent.com/orimovo/vpnhop/main/scripts/install.sh | bash -s -- --claude
 ```
 
 What the installer does:
@@ -85,7 +85,7 @@ Start a new Claude session after installing.
 ## Uninstall
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/kylepantall/vpnhop/main/scripts/uninstall.sh | bash
+curl -fsSL https://raw.githubusercontent.com/orimovo/vpnhop/main/scripts/uninstall.sh | bash
 ```
 
 This removes:
