@@ -18,9 +18,14 @@ export function isNewerVersion(current: string, latest: string): boolean {
   return false;
 }
 
+/** The GitHub owner of vpnhop and its sibling tools. Rename the owner here only. */
+export const GITHUB_OWNER = 'orimovo';
+/** This project's `owner/repo`, unless VPNHOP_REPO overrides it. */
+export const DEFAULT_REPO = `${GITHUB_OWNER}/vpnhop`;
+
 /** The GitHub repository releases come from; VPNHOP_REPO matches the installer. */
 export function updateRepository(env = process.env): string {
-  const repo = env.VPNHOP_REPO || 'orimovo/vpnhop';
+  const repo = env.VPNHOP_REPO || DEFAULT_REPO;
   if (!/^[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+$/.test(repo) || repo.split('/').some((part) => /^\.+$/.test(part)))
     throw new Error('Invalid VPNHOP_REPO');
   return repo;

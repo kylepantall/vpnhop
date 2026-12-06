@@ -8,6 +8,7 @@ import { spawn } from 'node:child_process';
 import { existsSync } from 'node:fs';
 import { homedir } from 'node:os';
 import { join } from 'node:path';
+import { GITHUB_OWNER } from './update-check.ts';
 
 export const CLIENT = 'vpnhop';
 const TIMEOUT_MS = 180_000; // the user may be reading a dialog
@@ -55,7 +56,7 @@ export const runKeyhop: KeyhopRunner = (args, input) =>
       clearTimeout(timer);
       reject(
         (error as NodeJS.ErrnoException).code === 'ENOENT'
-          ? new KeyhopError(`keyhop is not installed (${bin}). Install it: https://github.com/orimovo/keyhop`, 127)
+          ? new KeyhopError(`keyhop is not installed (${bin}). Install it: https://github.com/${GITHUB_OWNER}/keyhop`, 127)
           : error
       );
     });
