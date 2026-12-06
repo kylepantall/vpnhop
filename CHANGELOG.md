@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.3.2
+
+- Installs, update checks and links point at the repository's new home, `orimovo/vpnhop`. Nothing changes in how vpnhop works.
+
 ## 0.3.1
 
 - The update check follows a repository that was renamed or moved to another owner (up to 3 redirects on the same host), so installed copies keep finding new releases.
